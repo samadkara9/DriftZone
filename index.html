@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Driftzone - Play Racing & Driving Games Online</title>
+  <meta name="description" content="Explore exciting browser racing and driving games on Driftzone. Discover PolyTrack, 3D racing, driving challenges and helpful gaming guides.">
+  <meta name="theme-color" content="#07111f">
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #101e30;
+      --panel2: #14263b;
+      --cyan: #19d5ed;
+      --orange: #ff9b38;
+      --white: #f5f8fc;
+      --muted: #a6b5c8;
+      --border: #263d55;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: #091524;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--cyan); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #d7e1ed;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    nav a:hover { color: var(--cyan); }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 65px 0 40px;
+      background:
+        radial-gradient(ellipse at 85% 15%, #123e61 0%, transparent 45%),
+        linear-gradient(135deg, #0b1a2d, #07111f);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    h1 span { color: var(--cyan); }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 510px;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 23px;
+      border-radius: 9px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #07111f;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--orange);
+      color: var(--orange);
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    .player {
+      background: #0d1c2e;
+      border: 2px solid var(--cyan);
+      border-radius: 15px;
+      padding: 13px;
+      box-shadow: 0 0 30px #19d5ed20;
+    }
+
+    .player-screen {
+      min-height: 280px;
+      border-radius: 9px;
+      background:
+        radial-gradient(ellipse at 50% 65%, #285d76, transparent 45%),
+        linear-gradient(145deg, #124b73, #102238 65%, #091321);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .player-icon {
+      font-size: 55px;
+      margin-bottom: 12px;
+    }
+
+    .player-screen h2 { font-size: 23px; }
+
+    .player-screen p {
+      color: #c1d2e4;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .player-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 4px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 30px 0 55px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .feature-icon {
+      font-size: 27px;
+      color: var(--orange);
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section.content-section { padding: 25px 0 55px; }
+
+    .section-heading {
+      margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+      font-size: 29px;
+      margin-bottom: 5px;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .game-card {
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: .25s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+    }
+
+    .game-art {
+      height: 160px;
+      display: grid;
+      place-items: center;
+      font-size: 65px;
+      background:
+        radial-gradient(circle at 70% 25%, #247eaa, transparent 40%),
+        linear-gradient(135deg, #163a57, #111c35);
+    }
+
+    .game-art.orange {
+      background: linear-gradient(135deg, #65391f, #17223c);
+    }
+
+    .game-art.purple {
+      background: linear-gradient(135deg, #4d286c, #14233b);
+    }
+
+    .game-info { padding: 17px; }
+
+    .game-info p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 6px 0 12px;
+    }
+
+    .game-link {
+      color: var(--cyan);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .category {
+      padding: 22px 15px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      transition: .2s;
+    }
+
+    .category:hover {
+      border-color: var(--cyan);
+      background: var(--panel2);
+    }
+
+    .category-icon { font-size: 33px; }
+
+    .category h3 { margin: 8px 0 5px; }
+
+    .category p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .guide {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .guide small {
+      color: var(--orange);
+      font-weight: bold;
+    }
+
+    .guide h3 { margin: 9px 0; }
+
+    .guide p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .faq-list {
+      max-width: 850px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 16px;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      padding-top: 12px;
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 35px;
+      padding: 35px 0;
+      background: #091524;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 17px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .copyright {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .game-grid { grid-template-columns: repeat(2, 1fr); }
+      .guides-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      .menu-toggle { display: block; }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #091524;
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav.open { display: flex; }
+
+      .hero { padding-top: 40px; }
+      .feature-strip { grid-template-columns: 1fr; }
+      .game-grid { grid-template-columns: 1fr; }
+      .player-screen { min-height: 220px; }
+      .section-heading h2 { font-size: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#" class="logo"><span>◆</span> DRIFTZONE</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav id="navigation">
+      <a href="#">Home</a>
+      <a href="#play">Play</a>
+      <a href="#games">Popular Games</a>
+      <a href="#categories">Categories</a>
+      <a href="#guides">Guides</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div>
+        <div class="eyebrow">WELCOME TO DRIFTZONE</div>
+
+        <h1>Race. Drift.<br><span>Explore.</span></h1>
+
+        <p class="hero-copy">
+          Discover exciting racing and driving games.
+          Explore new tracks, improve your driving skills,
+          and find your next favorite browser game.
+        </p>
+
+        <div class="actions">
+          <a href="#play" class="btn btn-primary">▶ Play Games</a>
+          <a href="#games" class="btn btn-outline">Explore Games →</a>
+        </div>
+      </div>
+
+      <div class="player" id="play">
+        <div class="player-screen">
+          <div class="player-icon">🏎️</div>
+          <h2>Featured Racing Game</h2>
+          <p>Your game player will appear here.</p>
+          <p>Game integration will be added in a later step.</p>
+        </div>
+        <div class="player-controls">
+          <span>🎮 Game Preview</span>
+          <span>Fullscreen support planned</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="feature-strip">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div><strong>Fast Experience</strong>
+          <p>Designed for smooth browsing.</p></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📱</div>
+        <div><strong>Mobile Friendly</strong>
+          <p>Responsive desktop and mobile design.</p></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🎮</div>
+        <div><strong>Game Discovery</strong>
+          <p>Explore different gaming categories.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="content-section" id="games">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Popular Games</h2>
+        <p>Discover exciting racing and driving experiences.</p>
+      </div>
+
+      <div class="game-grid">
+
+        <article class="game-card">
+          <div class="game-art">🏎️</div>
+          <div class="game-info">
+            <h3>PolyTrack</h3>
+            <p>Discover low-poly racing, creative tracks and driving challenges.</p>
+            <a class="game-link" href="#play">Explore Game →</a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-art orange">🚗</div>
+          <div class="game-info">
+            <h3>Drift Racing</h3>
+            <p>Explore exciting drifting games and driving challenges.</p>
+            <a class="game-link" href="#categories">Explore Games →</a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-art purple">🏁</div>
+          <div class="game-info">
+            <h3>3D Racing</h3>
+            <p>Discover immersive three-dimensional racing experiences.</p>
+            <a class="game-link" href="#categories">Explore Games →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="categories">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Explore Categories</h2>
+        <p>Find games that match your interests.</p>
+      </div>
+
+      <div class="category-grid">
+        <a href="#games" class="category">
+          <div class="category-icon">🏁</div>
+          <h3>Racing Games</h3>
+          <p>Speed and competition.</p>
+        </a>
+
+        <a href="#games" class="category">
+          <div class="category-icon">🚘</div>
+          <h3>Driving Games</h3>
+          <p>Explore driving challenges.</p>
+        </a>
+
+        <a href="#games" class="category">
+          <div class="category-icon">🌐</div>
+          <h3>3D Games</h3>
+          <p>Discover 3D experiences.</p>
+        </a>
+
+        <a href="#games" class="category">
+          <div class="category-icon">🛠️</div>
+          <h3>Track Builder</h3>
+          <p>Explore creative track building.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="guides">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Latest Gaming Guides</h2>
+        <p>Helpful information for racing and driving game fans.</p>
+      </div>
+
+      <div class="guides-grid">
+        <article class="guide">
+          <small>BEGINNER GUIDE</small>
+          <h3>How to Get Started with PolyTrack</h3>
+          <p>Learn about the game, its basic features and gameplay.</p>
+        </article>
+
+        <article class="guide">
+          <small>GAMEPLAY TIPS</small>
+          <h3>Racing Game Controls and Tips</h3>
+          <p>Understand common controls and improve your driving skills.</p>
+        </article>
+
+        <article class="guide">
+          <small>GAME DISCOVERY</small>
+          <h3>Exploring Browser Racing Games</h3>
+          <p>Discover different types of online racing experiences.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="faq">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Frequently Asked Questions</h2>
+        <p>Answers to common questions about Driftzone.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What is Driftzone?</summary>
+          <p>Driftzone is a gaming discovery website focused on racing and driving games, guides and related gaming content.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I play games on Driftzone?</summary>
+          <p>Playable games will be added as their integrations become available.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Does Driftzone support mobile devices?</summary>
+          <p>The website is designed to adapt to desktop, tablet and mobile screens. Individual game compatibility may vary.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do I need to download the games?</summary>
+          <p>Download requirements depend on the individual game and its hosting method.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#" class="logo"><span>◆</span> DRIFTZONE</a>
+
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#games">Games</a>
+        <a href="#guides">Guides</a>
+        <a href="#faq">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+
+    <p class="copyright">
+      © <span id="year"></span> Driftzone. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navigation = document.getElementById("navigation");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+  });
+
+  navigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
