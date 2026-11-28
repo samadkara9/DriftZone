@@ -3,264 +3,266 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Play PolyTrack Online - Racing Game | Driftzone</title>
-  <meta name="description" content="Explore PolyTrack on Driftzone. Discover low-poly racing, track building, game controls, driving tips and helpful gameplay information.">
+  <title>PolyTrack - Play Online Racing Game | Driftzone</title>
+
+  <meta name="description" content="Play PolyTrack online on Driftzone. Explore exciting low-poly racing tracks, learn game controls, discover track building features and improve your driving skills.">
+
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#081321">
 
+  <link rel="canonical" href="https://samadkara9.github.io/DriftZone/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PolyTrack - Play Online | Driftzone">
+  <meta property="og:description" content="Discover PolyTrack, explore racing tracks and learn how to play on Driftzone.">
+  <meta property="og:url" content="https://samadkara9.github.io/DriftZone/">
+
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 
 <body>
 
-<header class="site-header">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
   <div class="container navbar">
 
-    <a href="index.html" class="logo">
-      <span class="logo-mark">D</span>
+    <a class="logo" href="#home" aria-label="Driftzone homepage">
+      <span class="logo-symbol">◆</span>
       DRIFTZONE
     </a>
 
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Open navigation" aria-expanded="false">
-      ☰
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navigation">
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
 
-    <nav id="navigation">
+    <nav class="navigation" id="navigation">
       <a href="#home">Home</a>
       <a href="#game">Play Game</a>
+      <a href="#controls">Controls</a>
       <a href="#about">About</a>
-      <a href="#how-to-play">How to Play</a>
       <a href="#faq">FAQ</a>
     </nav>
 
   </div>
 </header>
 
-<main>
+<main id="main">
 
-  <!-- HERO SECTION -->
+  <!-- GAME-FIRST HERO -->
+
   <section class="hero" id="home">
-    <div class="container hero-grid">
+    <div class="container">
 
-      <div class="hero-content">
-        <span class="eyebrow">RACING • TRACK BUILDING • DRIVING</span>
+      <div class="hero-heading">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          ONLINE RACING EXPERIENCE
+        </div>
 
-        <h1>
-          Play <span>PolyTrack</span><br>
-          Online
-        </h1>
+        <h1>Play <span>PolyTrack</span> Online</h1>
 
-        <p>
-          Explore the world of low-poly racing with exciting tracks,
-          challenging turns and creative driving experiences.
-          Learn the controls and discover what makes PolyTrack
-          an engaging racing game.
+        <p class="hero-description">
+          Experience low-poly racing, challenging tracks and
+          creative driving. Discover PolyTrack gameplay,
+          learn the controls and explore the world of racing.
         </p>
 
-        <div class="hero-buttons">
-          <a href="#game" class="btn btn-primary">
-            <span>▶</span> Play Game
-          </a>
-
-          <a href="#about" class="btn btn-secondary">
-            Learn More
-          </a>
-        </div>
-
-        <div class="hero-note">
-          <span>◆</span> Racing guides and gameplay information
-        </div>
+        <a href="#game" class="play-button">
+          <span>▶</span> Play PolyTrack
+        </a>
       </div>
 
-      <div class="hero-visual">
-        <div class="visual-label">RACING EXPERIENCE</div>
-        <div class="racing-art">
-          <div class="road"></div>
-          <div class="road-line"></div>
-          <div class="race-car">🏎️</div>
-          <div class="track-tag">DRIVE YOUR WAY</div>
+      <!-- MAIN GAME PLAYER -->
+
+      <section class="game-section" id="game" aria-label="PolyTrack game player">
+
+        <div class="game-topbar">
+          <div class="game-name">
+            <span class="game-indicator"></span>
+            <strong>POLYTRACK</strong>
+            <span class="game-label">RACING GAME</span>
+          </div>
+
+          <button
+            class="fullscreen-button"
+            id="fullscreenButton"
+            type="button"
+            aria-label="Enter fullscreen">
+            <span>⛶</span> Fullscreen
+          </button>
         </div>
-      </div>
+
+        <div class="game-screen" id="gameScreen">
+
+          <!-- YOUR GAME EMBED WILL BE INSERTED HERE LATER -->
+
+          <div class="game-placeholder" id="gamePlaceholder">
+            <div class="placeholder-icon">🏎️</div>
+
+            <h2>PolyTrack Game</h2>
+
+            <p>
+              Your racing experience will appear here.
+            </p>
+
+            <span class="placeholder-status">
+              GAME INTEGRATION PENDING
+            </span>
+          </div>
+
+        </div>
+
+        <div class="game-bottom">
+          <div>
+            <span class="game-bottom-icon">🎮</span>
+            Browser Racing Experience
+          </div>
+
+          <span>Game controls information below</span>
+        </div>
+
+      </section>
+
+      <p class="hero-footnote">
+        Explore the game, understand the controls and improve your racing skills.
+      </p>
 
     </div>
   </section>
 
-  <!-- GAME PLAYER -->
-  <section class="game-section section-space" id="game">
+  <!-- GAME CONTROLS -->
+
+  <section class="section" id="controls">
     <div class="container">
 
       <div class="section-heading">
-        <span class="eyebrow">FEATURED GAME</span>
-        <h2>Play PolyTrack</h2>
-        <p>Get ready to explore challenging racing tracks.</p>
+        <span class="eyebrow">GET STARTED</span>
+        <h2>PolyTrack Game Controls</h2>
+        <p>
+          Familiarize yourself with the basic driving controls.
+          Check the in-game settings for your version.
+        </p>
       </div>
 
-      <div class="game-player">
+      <div class="controls-grid">
 
-        <!-- Replace this placeholder with your game embed later -->
-        <div class="player-placeholder">
-          <div class="player-icon">🏁</div>
-          <h3>PolyTrack Game Player</h3>
-          <p>
-            Your playable game will appear in this area.
-            Game integration will be added later.
-          </p>
+        <div class="control-card">
+          <div class="key-group">
+            <kbd>W</kbd>
+            <kbd>↑</kbd>
+          </div>
+          <div>
+            <h3>Accelerate</h3>
+            <p>Move your vehicle forward.</p>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="key-group">
+            <kbd>S</kbd>
+            <kbd>↓</kbd>
+          </div>
+          <div>
+            <h3>Brake / Reverse</h3>
+            <p>Slow down or move backward.</p>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="key-group">
+            <kbd>A</kbd>
+            <kbd>←</kbd>
+          </div>
+          <div>
+            <h3>Steer Left</h3>
+            <p>Turn your vehicle left.</p>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="key-group">
+            <kbd>D</kbd>
+            <kbd>→</kbd>
+          </div>
+          <div>
+            <h3>Steer Right</h3>
+            <p>Turn your vehicle right.</p>
+          </div>
         </div>
 
       </div>
 
-      <div class="player-info">
-        <div>
-          <strong>PolyTrack</strong>
-          <p>Featured racing game</p>
-        </div>
-
-        <span class="game-status">Game area reserved</span>
-      </div>
+      <p class="note">
+        Note: These are common racing-game controls. Exact key
+        assignments may vary by game version and settings.
+      </p>
 
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="content-section section-space" id="about">
-    <div class="container narrow">
+  <!-- ABOUT POLYTRACK -->
+
+  <section class="section section-dark" id="about">
+    <div class="container content-container">
 
       <span class="eyebrow">ABOUT THE GAME</span>
+
       <h2>What Is PolyTrack?</h2>
 
       <p>
-        PolyTrack is a low-poly racing game centered around
-        driving on creative tracks. Its gameplay combines
-        vehicle control, racing challenges and track-building
-        elements.
+        PolyTrack is a low-poly racing game that combines
+        vehicle driving with challenging track layouts and
+        creative track-building elements. Its geometric
+        visual style gives the racing environment a distinctive
+        appearance.
       </p>
 
       <p>
-        Players can explore different track layouts, navigate
-        corners, handle jumps and work on improving their
-        driving performance. The simple geometric art style
-        gives the game its distinctive visual identity.
+        Players can navigate turns, handle jumps, explore
+        different track designs and work on improving their
+        driving performance. The experience focuses on
+        precision, timing and learning how to handle each track.
       </p>
 
       <p>
-        Driftzone provides information, gameplay guidance
-        and helpful resources for people interested in
-        PolyTrack and racing games.
-      </p>
-
-    </div>
-  </section>
-
-  <!-- HOW TO PLAY -->
-  <section class="content-section section-space alternate"
-    id="how-to-play">
-
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="eyebrow">GAMEPLAY GUIDE</span>
-        <h2>How to Play PolyTrack</h2>
-        <p>Understand the basic gameplay before starting your race.</p>
-      </div>
-
-      <div class="steps-grid">
-
-        <article class="step-card">
-          <span class="step-number">01</span>
-          <h3>Start Your Race</h3>
-          <p>
-            Open the game and select an available track
-            or racing challenge.
-          </p>
-        </article>
-
-        <article class="step-card">
-          <span class="step-number">02</span>
-          <h3>Control Your Car</h3>
-          <p>
-            Use the available driving controls to accelerate,
-            brake and steer through the track.
-          </p>
-        </article>
-
-        <article class="step-card">
-          <span class="step-number">03</span>
-          <h3>Improve Your Skills</h3>
-          <p>
-            Practice corners, jumps and difficult sections
-            to improve your racing performance.
-          </p>
-        </article>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CONTROLS -->
-  <section class="content-section section-space" id="controls">
-    <div class="container narrow">
-
-      <span class="eyebrow">KEYBOARD GUIDE</span>
-      <h2>PolyTrack Game Controls</h2>
-
-      <p class="section-intro">
-        Check the keyboard controls supported by your
-        version of the game. Actual controls may vary.
-      </p>
-
-      <div class="controls-box">
-
-        <div class="control-row">
-          <strong>W / ↑</strong>
-          <span>Accelerate</span>
-        </div>
-
-        <div class="control-row">
-          <strong>S / ↓</strong>
-          <span>Brake or reverse</span>
-        </div>
-
-        <div class="control-row">
-          <strong>A / ←</strong>
-          <span>Steer left</span>
-        </div>
-
-        <div class="control-row">
-          <strong>D / →</strong>
-          <span>Steer right</span>
-        </div>
-
-      </div>
-
-      <p class="small-note">
-        Note: Check the in-game settings for the exact
-        controls available in your game version.
+        Driftzone is an independent gaming information website
+        providing PolyTrack-related gameplay information,
+        controls and helpful resources.
       </p>
 
     </div>
   </section>
 
   <!-- FEATURES -->
-  <section class="content-section section-space alternate">
+
+  <section class="section" id="features">
     <div class="container">
 
       <div class="section-heading">
         <span class="eyebrow">GAME HIGHLIGHTS</span>
         <h2>Explore PolyTrack Features</h2>
+        <p>Discover the elements that make this racing experience interesting.</p>
       </div>
 
       <div class="features-grid">
 
         <article class="feature-card">
-          <div class="feature-icon">🏎️</div>
-          <h3>Racing Challenges</h3>
+          <div class="feature-icon">🏁</div>
+          <h3>Challenging Tracks</h3>
           <p>
-            Navigate track layouts and work on improving
-            your driving performance.
+            Navigate racing layouts, sharp turns and
+            different driving challenges.
           </p>
         </article>
 
@@ -268,17 +270,17 @@
           <div class="feature-icon">🛠️</div>
           <h3>Track Building</h3>
           <p>
-            Explore creative track-building elements
+            Explore creative track-building possibilities
             and custom racing layouts.
           </p>
         </article>
 
         <article class="feature-card">
-          <div class="feature-icon">🏁</div>
-          <h3>Low-Poly Graphics</h3>
+          <div class="feature-icon">🏎️</div>
+          <h3>Low-Poly Style</h3>
           <p>
-            Experience a distinctive geometric art style
-            and colorful racing environments.
+            Experience a distinctive geometric visual
+            style and racing environment.
           </p>
         </article>
 
@@ -287,13 +289,62 @@
     </div>
   </section>
 
+  <!-- HOW TO PLAY -->
+
+  <section class="section section-dark" id="how-to-play">
+    <div class="container content-container">
+
+      <span class="eyebrow">GAMEPLAY GUIDE</span>
+
+      <h2>How to Play PolyTrack</h2>
+
+      <p>
+        Getting started with a racing game is easier when
+        you understand the basic driving mechanics.
+        Begin by choosing an available track and becoming
+        familiar with your vehicle's movement.
+      </p>
+
+      <div class="guide-list">
+
+        <div class="guide-item">
+          <span>01</span>
+          <div>
+            <h3>Choose a Track</h3>
+            <p>Select an available racing track and get ready to drive.</p>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <span>02</span>
+          <div>
+            <h3>Learn the Controls</h3>
+            <p>Practice acceleration, braking and steering before attempting difficult sections.</p>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <span>03</span>
+          <div>
+            <h3>Improve Your Driving</h3>
+            <p>Practice corners, jumps and track layouts to improve your racing skills.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
   <!-- FAQ -->
-  <section class="content-section section-space" id="faq">
-    <div class="container narrow">
+
+  <section class="section" id="faq">
+    <div class="container content-container">
 
       <div class="section-heading">
         <span class="eyebrow">HELP CENTER</span>
         <h2>Frequently Asked Questions</h2>
+        <p>Helpful answers about PolyTrack and Driftzone.</p>
       </div>
 
       <div class="faq-list">
@@ -301,35 +352,36 @@
         <details class="faq-item">
           <summary>What is PolyTrack?</summary>
           <p>
-            PolyTrack is a low-poly racing game that
-            features driving challenges and track-building
+            PolyTrack is a low-poly racing game featuring
+            driving challenges, track layouts and track-building
             elements.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>How do I control the car?</summary>
+          <summary>How do I control the vehicle in PolyTrack?</summary>
           <p>
-            Depending on the game version, you can use
-            keyboard arrow keys or WASD controls to steer,
-            accelerate and brake.
+            Depending on the game version, common controls
+            include WASD or arrow keys for acceleration,
+            braking and steering. Check the game settings
+            for exact controls.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>Can I create custom tracks?</summary>
+          <summary>Does PolyTrack have track-building features?</summary>
           <p>
-            PolyTrack includes track-building features.
-            Available tools and options depend on the
-            game version.
+            PolyTrack includes creative track-building
+            elements. The available tools and options
+            depend on the version.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>Can I play on mobile devices?</summary>
+          <summary>Can I play PolyTrack on mobile?</summary>
           <p>
-            Device compatibility depends on the version
-            of the game and its supported controls.
+            Mobile compatibility depends on the game version,
+            device and supported controls.
           </p>
         </details>
 
@@ -337,8 +389,8 @@
           <summary>Is Driftzone the official PolyTrack website?</summary>
           <p>
             No. Driftzone is an independent gaming
-            information website and is not presented
-            as the official publisher or developer.
+            information website and is not the official
+            publisher or developer of PolyTrack.
           </p>
         </details>
 
@@ -350,33 +402,34 @@
 </main>
 
 <!-- FOOTER -->
-<footer class="site-footer">
+
+<footer class="footer">
   <div class="container">
 
     <div class="footer-main">
 
       <div class="footer-brand">
-        <a href="#home" class="logo">
-          <span class="logo-mark">D</span>
+        <a class="logo" href="#home">
+          <span class="logo-symbol">◆</span>
           DRIFTZONE
         </a>
 
         <p>
-          Racing game information, gameplay guides
-          and helpful resources for racing fans.
+          Discover PolyTrack gameplay information,
+          driving controls and racing guides.
         </p>
       </div>
 
-      <div class="footer-navigation">
-        <h3>Quick Links</h3>
+      <div class="footer-links">
+        <h3>Explore</h3>
         <a href="#home">Home</a>
         <a href="#game">Play Game</a>
-        <a href="#about">About</a>
-        <a href="#how-to-play">How to Play</a>
-        <a href="#faq">FAQ</a>
+        <a href="#controls">Controls</a>
+        <a href="#about">About PolyTrack</a>
+        <a href="#faq">FAQs</a>
       </div>
 
-      <div class="footer-navigation">
+      <div class="footer-links">
         <h3>Information</h3>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact Us</a>
@@ -393,8 +446,6 @@
 
   </div>
 </footer>
-
-<script src="js/main.js" defer></script>
 
 </body>
 </html>
