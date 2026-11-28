@@ -8,25 +8,38 @@ document.addEventListener("DOMContentLoaded", function () {
   if (menuToggle && navigation) {
 
     menuToggle.addEventListener("click", function () {
+
       const isOpen = navigation.classList.toggle("open");
 
       menuToggle.setAttribute("aria-expanded", isOpen);
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+
     });
 
-    // Close menu after clicking a navigation link
+    // Close mobile menu after navigation
     navigation.querySelectorAll("a").forEach(function (link) {
 
       link.addEventListener("click", function () {
+
         navigation.classList.remove("open");
 
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.textContent = "☰";
+
       });
 
     });
 
   }
 
-  // Automatically update copyright year
+  // Automatic copyright year
   const yearElement = document.getElementById("year");
 
   if (yearElement) {
